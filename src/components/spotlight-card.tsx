@@ -6,11 +6,17 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 interface SpotlightCardProps {
   children: React.ReactNode;
   className?: string;
+  isActive?: boolean;
+  isDimmed?: boolean;
+  onClick?: () => void;
 }
 
 export default function SpotlightCard({
   children,
   className = "",
+  isActive = false,
+  isDimmed = false,
+  onClick,
 }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -48,8 +54,31 @@ export default function SpotlightCard({
     <motion.div
       ref={ref}
       onMouseMove={handleMouseMove}
-      className={`spotlight-root group relative overflow-hidden rounded-2xl border border-white/[0.06] bg-[#0a0a0a]/80 backdrop-blur-sm transition-[border-color] duration-500 hover:border-white/[0.1] ${className}`}
+      onClick={onClick}
+      animate={{
+        filter: isDimmed
+          ? "saturate(0.3) brightness(0.5)"
+          : "saturate(1) brightness(1)",
+        borderColor: isActive
+          ? "rgba(124,58,237,0.25)"
+          : "rgba(255,255,255,0.06)",
+      }}
+      transition={{ duration: 0.35 }}
+      className={`spotlight-root group relative cursor-pointer overflow-hidden rounded-2xl border bg-[#0a0a0a]/80 backdrop-blur-sm transition-[border-color] duration-500 hover:border-white/[0.1] ${className}`}
     >
+      {/* Active ring glow */}
+      {isActive && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="pointer-events-none absolute inset-0 z-0 rounded-2xl"
+          style={{
+            background:
+              "radial-gradient(600px circle at 50% 50%, rgba(124,58,237,0.06), transparent 60%)",
+          }}
+        />
+      )}
+
       {/* Spotlight glow layer */}
       <motion.div
         className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"

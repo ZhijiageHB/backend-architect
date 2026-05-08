@@ -1,11 +1,18 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useCallback } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { Mail } from "lucide-react";
 import MagneticButton from "./magnetic-button";
+import SystemStatusStrip from "./system-status-strip";
 
 const SPRING = {
   type: "spring" as const,
@@ -48,14 +55,54 @@ export default function HeroSection() {
   const contentY = useTransform(scrollYProgress, [0, 0.4], [0, -60]);
   const contentScale = useTransform(scrollYProgress, [0, 0.4], [1, 0.97]);
 
+  // Mouse-driven glow parallax
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
+  const springConfig = { stiffness: 40, damping: 20 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+
+  const glowBackground = useTransform(
+    [smoothX, smoothY],
+    ([x, y]: number[]) =>
+      `radial-gradient(700px circle at ${x * 100}% ${y * 100}%, rgba(124,58,237,0.07), transparent 60%)`,
+  );
+
+  // Grid reverse parallax (subtle)
+  const gridX = useTransform(smoothX, (x: number) => (x - 0.5) * -12);
+  const gridY = useTransform(smoothY, (y: number) => (y - 0.5) * -12);
+
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent) => {
+      if (!ref.current) return;
+      const rect = ref.current.getBoundingClientRect();
+      mouseX.set((e.clientX - rect.left) / rect.width);
+      mouseY.set((e.clientY - rect.top) / rect.height);
+    },
+    [mouseX, mouseY],
+  );
+
   return (
     <section
       ref={ref}
-      className="relative flex min-h-screen items-center justify-center"
+      onMouseMove={handleMouseMove}
+      className="relative flex min-h-screen flex-col"
     >
+      {/* Mouse-driven glow */}
+      <motion.div
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{ background: glowBackground }}
+      />
+
+      {/* Grid reverse parallax overlay */}
+      <motion.div
+        style={{ x: gridX, y: gridY }}
+        className="pointer-events-none absolute inset-0 z-0 grid-overlay opacity-50"
+      />
+
       <motion.div
         style={{ opacity: contentOpacity, y: contentY, scale: contentScale }}
-        className="relative z-10 px-6 text-center"
+        className="relative z-10 flex flex-1 items-center justify-center px-6 text-center"
       >
         <motion.div
           variants={STAGGER}
@@ -158,7 +205,7 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.5, duration: 1.2 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2"
+        className="absolute bottom-20 left-1/2 z-10 -translate-x-1/2"
       >
         <motion.div
           animate={{ y: [0, 6, 0] }}
@@ -167,6 +214,11 @@ export default function HeroSection() {
           <ArrowDown size={14} className="text-zinc-800" />
         </motion.div>
       </motion.div>
+
+      {/* System status strip */}
+      <div className="relative z-10">
+        <SystemStatusStrip />
+      </div>
     </section>
   );
 }

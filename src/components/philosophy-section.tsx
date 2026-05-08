@@ -29,7 +29,7 @@ const PRINCIPLES = [
 
 export default function PhilosophySection() {
   return (
-    <section id="philosophy" className="relative py-32">
+    <section id="philosophy" className="relative py-32 scroll-mt-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Philosophy"

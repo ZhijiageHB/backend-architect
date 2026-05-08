@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import CursorAura from "@/components/cursor-aura";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,7 @@ export default function RootLayout({
     >
       <body className="noise min-h-full bg-black text-zinc-100">
         {children}
+        <CursorAura />
       </body>
     </html>
   );

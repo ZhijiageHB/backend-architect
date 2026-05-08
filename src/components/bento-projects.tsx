@@ -1,12 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ShieldCheck,
   MessageSquare,
   Database,
   TrendingUp,
   Network,
+  ArrowUpRight,
 } from "lucide-react";
 import SpotlightCard from "./spotlight-card";
 import SectionHeading from "./section-heading";
@@ -27,6 +29,7 @@ interface Project {
   gridClass: string;
   visual?: React.ReactNode;
   accentColor: string;
+  actionLabel: string;
 }
 
 const PROJECTS: Project[] = [
@@ -40,6 +43,7 @@ const PROJECTS: Project[] = [
     gridClass: "md:col-span-7 md:row-span-2",
     visual: <CodeReviewVisual />,
     accentColor: "text-violet-400",
+    actionLabel: "Inspect system",
   },
   {
     icon: MessageSquare,
@@ -51,6 +55,7 @@ const PROJECTS: Project[] = [
     gridClass: "md:col-span-5 md:row-span-2",
     visual: <CustomerServiceVisual />,
     accentColor: "text-cyan-400",
+    actionLabel: "View architecture",
   },
   {
     icon: TrendingUp,
@@ -62,6 +67,7 @@ const PROJECTS: Project[] = [
     gridClass: "md:col-span-5 md:row-span-2",
     visual: <RTBVisual />,
     accentColor: "text-amber-400",
+    actionLabel: "View pipeline",
   },
   {
     icon: Network,
@@ -73,6 +79,7 @@ const PROJECTS: Project[] = [
     gridClass: "md:col-span-7 md:row-span-2",
     visual: <LLMGatewayVisual />,
     accentColor: "text-violet-400",
+    actionLabel: "Inspect router",
   },
   {
     icon: Database,
@@ -84,6 +91,7 @@ const PROJECTS: Project[] = [
     gridClass: "md:col-span-12",
     visual: <DataLabelingVisual />,
     accentColor: "text-emerald-400",
+    actionLabel: "View pipeline",
   },
 ];
 
@@ -103,8 +111,10 @@ const FADE_CARD = {
 };
 
 export default function BentoProjects() {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
   return (
-    <section id="projects" className="relative py-32">
+    <section id="projects" className="relative py-32 scroll-mt-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Projects"
@@ -124,7 +134,14 @@ export default function BentoProjects() {
               viewport={{ once: true, margin: "-60px" }}
               className={project.gridClass}
             >
-              <SpotlightCard className="h-full">
+              <SpotlightCard
+                className="h-full"
+                isActive={activeIndex === i}
+                isDimmed={activeIndex !== null && activeIndex !== i}
+                onClick={() =>
+                  setActiveIndex(activeIndex === i ? null : i)
+                }
+              >
                 <div className="flex h-full flex-col p-5 sm:p-6">
                   {/* Top: info */}
                   <div className="shrink-0">
@@ -154,16 +171,38 @@ export default function BentoProjects() {
                     </div>
                   )}
 
-                  {/* Bottom: tags */}
-                  <div className="mt-auto pt-3 flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-white/[0.04] bg-white/[0.02] px-2 py-0.5 text-[10px] text-zinc-600"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  {/* Bottom: tags + action */}
+                  <div className="mt-auto pt-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md border border-white/[0.04] bg-white/[0.02] px-2 py-0.5 text-[10px] text-zinc-600"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Action button (active state) */}
+                    <AnimatePresence>
+                      {activeIndex === i && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.25 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="flex items-center justify-end pt-2.5">
+                            <span className={`inline-flex items-center gap-1 text-[11px] ${project.accentColor}`}>
+                              {project.actionLabel}
+                              <ArrowUpRight size={11} />
+                            </span>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 </div>
               </SpotlightCard>
