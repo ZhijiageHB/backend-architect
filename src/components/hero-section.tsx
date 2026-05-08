@@ -117,7 +117,7 @@ export default function HeroSection() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-40" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
               </span>
-              <span className="text-[13px] text-zinc-500">
+              <span className="text-[14px] text-zinc-500">
                 Senior Backend & AI Application Engineer
               </span>
             </div>
@@ -138,7 +138,7 @@ export default function HeroSection() {
           {/* Chinese subtitle */}
           <motion.p
             variants={FADE_UP}
-            className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-zinc-500 sm:text-base"
+            className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-zinc-500 sm:text-lg"
           >
             构建安全、可治理、可扩展的 AI 后端基础设施。
           </motion.p>
@@ -146,7 +146,7 @@ export default function HeroSection() {
           {/* Narrative */}
           <motion.p
             variants={FADE_UP}
-            className="mx-auto mt-4 max-w-xl text-[13px] leading-relaxed text-zinc-600 sm:text-sm"
+            className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-zinc-600 sm:text-base"
           >
             从 SSD 安全开发规范、LLM Agent 编排，到高并发数据链路与实时决策引擎——
             我专注于构建可落地的 production-grade AI-native 系统。
@@ -160,7 +160,7 @@ export default function HeroSection() {
             <MagneticButton
               as="a"
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-[13px] font-medium text-black transition-colors hover:bg-zinc-200"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-[15px] font-medium text-black transition-colors hover:bg-zinc-200"
               strength={0.2}
             >
               探索项目
@@ -170,7 +170,7 @@ export default function HeroSection() {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] px-7 py-3.5 text-[13px] font-medium text-zinc-400 transition-colors hover:border-white/[0.12] hover:bg-white/[0.04] hover:text-zinc-200"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] px-7 py-3.5 text-[15px] font-medium text-zinc-400 transition-colors hover:border-white/[0.12] hover:bg-white/[0.04] hover:text-zinc-200"
               strength={0.2}
             >
               <GithubIcon size={15} />

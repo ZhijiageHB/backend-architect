@@ -151,15 +151,15 @@ export default function BentoProjects() {
                         className={`${project.accentColor} opacity-70`}
                       />
                       <div>
-                        <h3 className="text-[14px] font-semibold text-zinc-100">
+                        <h3 className="text-[16px] font-semibold text-zinc-100">
                           {project.title}
                         </h3>
-                        <p className="text-[11px] text-zinc-600">
+                        <p className="text-[12px] text-zinc-600">
                           {project.subtitle}
                         </p>
                       </div>
                     </div>
-                    <p className="text-[12px] leading-relaxed text-zinc-500 line-clamp-2">
+                    <p className="text-[13px] leading-relaxed text-zinc-500 line-clamp-2">
                       {project.description}
                     </p>
                   </div>
@@ -177,7 +177,7 @@ export default function BentoProjects() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md border border-white/[0.04] bg-white/[0.02] px-2 py-0.5 text-[10px] text-zinc-600"
+                          className="rounded-md border border-white/[0.04] bg-white/[0.02] px-2 py-0.5 text-[11px] text-zinc-600"
                         >
                           {tag}
                         </span>
@@ -195,7 +195,7 @@ export default function BentoProjects() {
                           className="overflow-hidden"
                         >
                           <div className="flex items-center justify-end pt-2.5">
-                            <span className={`inline-flex items-center gap-1 text-[11px] ${project.accentColor}`}>
+                            <span className={`inline-flex items-center gap-1 text-[12px] ${project.accentColor}`}>
                               {project.actionLabel}
                               <ArrowUpRight size={11} />
                             </span>

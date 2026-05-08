@@ -23,7 +23,7 @@ export function CodeReviewVisual() {
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative h-full overflow-hidden rounded-lg border border-white/[0.04] bg-black/40 font-mono text-[10px]"
+      className="relative h-full overflow-hidden rounded-lg border border-white/[0.04] bg-black/40 font-mono text-[11px]"
     >
       {/* Scan line overlay */}
       <div className="absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-500 group-hover:opacity-100">
@@ -34,7 +34,7 @@ export function CodeReviewVisual() {
       <div className="flex items-center justify-between border-b border-white/[0.04] px-3 py-1.5">
         <div className="flex items-center gap-1.5">
           <div className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
-          <span className="text-[9px] text-zinc-500">AST SCAN</span>
+          <span className="text-[10px] text-zinc-500">AST SCAN</span>
         </div>
         <motion.span
           animate={{
@@ -42,7 +42,7 @@ export function CodeReviewVisual() {
               ? "rgba(245,158,11,0.7)"
               : "rgba(52,211,153,0.6)",
           }}
-          className="text-[9px]"
+          className="text-[10px]"
         >
           {isHovered ? "SCANNING" : "PASSING"}
         </motion.span>
@@ -85,19 +85,19 @@ export function CodeReviewVisual() {
       {/* Bottom status */}
       <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-white/[0.04] bg-black/60 px-3 py-1.5">
         <div className="flex items-center gap-2">
-          <span className="text-[9px] text-zinc-600">Risk Score</span>
+          <span className="text-[10px] text-zinc-600">Risk Score</span>
           <motion.span
             animate={{
               color: isHovered
                 ? "rgba(245,158,11,0.8)"
                 : "rgba(52,211,153,0.8)",
             }}
-            className="text-[9px] font-medium"
+            className="text-[10px] font-medium"
           >
             {isHovered ? "6/10" : "2/10"}
           </motion.span>
         </div>
-        <span className="text-[9px] text-violet-400/60">
+        <span className="text-[10px] text-violet-400/60">
           {isHovered ? "LLM Reviewing..." : "LLM Review ✓"}
         </span>
       </div>
@@ -129,11 +129,11 @@ export function CustomerServiceVisual() {
       <div className="flex items-center justify-between border-b border-white/[0.04] px-3 py-1.5">
         <div className="flex items-center gap-1.5">
           <div className="h-1.5 w-1.5 rounded-full bg-cyan-400/80 node-pulse" />
-          <span className="font-mono text-[9px] text-zinc-500">
+          <span className="font-mono text-[10px] text-zinc-500">
             DIALOGUE ENGINE
           </span>
         </div>
-        <span className="text-[9px] text-cyan-400/60">LIVE</span>
+        <span className="text-[10px] text-cyan-400/60">LIVE</span>
       </div>
 
       {/* Messages */}
@@ -154,7 +154,7 @@ export function CustomerServiceVisual() {
             className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`max-w-[80%] rounded-lg px-2.5 py-1.5 text-[10px] ${
+              className={`max-w-[80%] rounded-lg px-2.5 py-1.5 text-[11px] ${
                 msg.role === "user"
                   ? "bg-white/[0.06] text-zinc-300"
                   : "border border-white/[0.04] bg-white/[0.02] text-zinc-400"
@@ -162,7 +162,7 @@ export function CustomerServiceVisual() {
             >
               <span>{msg.text}</span>
               {msg.badge && (
-                <span className="ml-1.5 text-[8px] text-cyan-400/50">
+                <span className="ml-1.5 text-[9px] text-cyan-400/50">
                   {msg.badge}
                 </span>
               )}
@@ -181,9 +181,9 @@ export function CustomerServiceVisual() {
               transition={{ delay: 0.4, type: "spring", stiffness: 200, damping: 20 }}
               className="flex justify-start"
             >
-              <div className="max-w-[80%] rounded-lg border border-cyan-400/[0.12] bg-cyan-400/[0.04] px-2.5 py-1.5 text-[10px] text-cyan-300/80">
+              <div className="max-w-[80%] rounded-lg border border-cyan-400/[0.12] bg-cyan-400/[0.04] px-2.5 py-1.5 text-[11px] text-cyan-300/80">
                 <span>正在为您推荐相关商品...</span>
-                <span className="ml-1.5 text-[8px] text-cyan-400/50">
+                <span className="ml-1.5 text-[9px] text-cyan-400/50">
                   RAG ✓
                 </span>
               </div>
@@ -195,14 +195,14 @@ export function CustomerServiceVisual() {
       {/* Sentiment bar */}
       <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-white/[0.04] bg-black/60 px-3 py-1.5">
         <div className="flex items-center gap-2">
-          <span className="text-[9px] text-zinc-600">Sentiment</span>
+          <span className="text-[10px] text-zinc-600">Sentiment</span>
           <motion.span
             animate={{
               color: isHovered
                 ? "rgba(52,211,153,0.8)"
                 : "rgba(52,211,153,0.7)",
             }}
-            className="text-[9px]"
+            className="text-[10px]"
           >
             {isHovered ? "positive" : "neutral"}
           </motion.span>
@@ -210,7 +210,7 @@ export function CustomerServiceVisual() {
         <motion.span
           animate={{ scale: isHovered ? [1, 1.15, 1] : 1 }}
           transition={{ duration: 0.4 }}
-          className="text-[9px] text-cyan-400/50"
+          className="text-[10px] text-cyan-400/50"
         >
           RAG hits: {isHovered ? "5" : "3"}
         </motion.span>
@@ -237,13 +237,13 @@ export function RTBVisual() {
       <div className="flex items-center justify-between border-b border-white/[0.04] px-3 py-1.5">
         <div className="flex items-center gap-1.5">
           <div className="h-1.5 w-1.5 rounded-full bg-amber-400/80 node-pulse" />
-          <span className="font-mono text-[9px] text-zinc-500">
+          <span className="font-mono text-[10px] text-zinc-500">
             BID STREAM
           </span>
         </div>
         <motion.span
           animate={{ color: isHovered ? "rgba(245,158,11,0.8)" : "rgba(245,158,11,0.6)" }}
-          className="font-mono text-[9px]"
+          className="font-mono text-[10px]"
         >
           {isHovered ? "8ms p99" : "12ms p99"}
         </motion.span>
@@ -252,7 +252,7 @@ export function RTBVisual() {
       {/* Stats row */}
       <div className="flex items-center gap-4 border-b border-white/[0.04] px-3 py-2">
         <div>
-          <p className="text-[8px] uppercase text-zinc-600">QPS</p>
+          <p className="text-[9px] uppercase text-zinc-600">QPS</p>
           <motion.p
             animate={{ color: isHovered ? "rgba(245,158,11,0.9)" : "rgba(209,213,219,0.8)" }}
             className="font-mono text-[13px] font-medium"
@@ -261,7 +261,7 @@ export function RTBVisual() {
           </motion.p>
         </div>
         <div>
-          <p className="text-[8px] uppercase text-zinc-600">Win Rate</p>
+          <p className="text-[9px] uppercase text-zinc-600">Win Rate</p>
           <motion.p
             animate={{ scale: isHovered ? 1.05 : 1 }}
             className="font-mono text-[13px] font-medium text-emerald-400"
@@ -270,7 +270,7 @@ export function RTBVisual() {
           </motion.p>
         </div>
         <div>
-          <p className="text-[8px] uppercase text-zinc-600">ROI</p>
+          <p className="text-[9px] uppercase text-zinc-600">ROI</p>
           <motion.p
             animate={{ scale: isHovered ? 1.05 : 1 }}
             className="font-mono text-[13px] font-medium text-amber-400"
@@ -312,7 +312,7 @@ export function RTBVisual() {
 
       {/* Bottom */}
       <div className="absolute bottom-0 left-0 right-0 border-t border-white/[0.04] bg-black/60 px-3 py-1.5">
-        <span className="text-[9px] text-zinc-600">
+        <span className="text-[10px] text-zinc-600">
           bid_request → auction → win_notice → render
         </span>
       </div>
@@ -349,11 +349,11 @@ export function LLMGatewayVisual() {
       <div className="flex items-center justify-between border-b border-white/[0.04] px-3 py-1.5">
         <div className="flex items-center gap-1.5">
           <div className="h-1.5 w-1.5 rounded-full bg-violet-400/80 node-pulse" />
-          <span className="font-mono text-[9px] text-zinc-500">
+          <span className="font-mono text-[10px] text-zinc-500">
             LLM ROUTER
           </span>
         </div>
-        <span className="text-[9px] text-violet-400/60">3 backends</span>
+        <span className="text-[10px] text-violet-400/60">3 backends</span>
       </div>
 
       {/* Node graph */}
@@ -463,7 +463,7 @@ export function LLMGatewayVisual() {
             <div
               className={`h-3 w-3 rounded-full ${node.color}/30 border border-white/10 node-pulse`}
             />
-            <span className="mt-1 text-[8px] text-zinc-500">
+            <span className="mt-1 text-[9px] text-zinc-500">
               {node.label}
             </span>
           </motion.div>
@@ -472,10 +472,10 @@ export function LLMGatewayVisual() {
 
       {/* Bottom */}
       <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-white/[0.04] bg-black/60 px-3 py-1.5">
-        <span className="text-[9px] text-zinc-600">
+        <span className="text-[10px] text-zinc-600">
           circuit_breaker: closed
         </span>
-        <span className="text-[9px] text-violet-400/50">
+        <span className="text-[10px] text-violet-400/50">
           prompt routing ✓
         </span>
       </div>
@@ -507,11 +507,11 @@ export function DataLabelingVisual() {
       <div className="flex items-center justify-between border-b border-white/[0.04] px-3 py-1.5">
         <div className="flex items-center gap-1.5">
           <div className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
-          <span className="font-mono text-[9px] text-zinc-500">
+          <span className="font-mono text-[10px] text-zinc-500">
             AL PIPELINE
           </span>
         </div>
-        <span className="text-[9px] text-emerald-400/60">4 batches</span>
+        <span className="text-[10px] text-emerald-400/60">4 batches</span>
       </div>
 
       {/* Batch list */}
@@ -531,7 +531,7 @@ export function DataLabelingVisual() {
             }}
             className="flex items-center justify-between rounded-md border border-white/[0.03] bg-white/[0.015] px-2.5 py-1.5"
           >
-            <span className="font-mono text-[10px] text-zinc-400">
+            <span className="font-mono text-[11px] text-zinc-400">
               {batch.id}
             </span>
             <div className="flex items-center gap-2">
@@ -566,7 +566,7 @@ export function DataLabelingVisual() {
                     ? "rgba(209,213,219,0.8)"
                     : "rgba(113,113,122,0.8)",
                 }}
-                className="text-[9px]"
+                className="text-[10px]"
               >
                 {(batch.confidence * 100).toFixed(0)}%
               </motion.span>
@@ -581,7 +581,7 @@ export function DataLabelingVisual() {
                         ? "rgba(245,158,11,0.7)"
                         : "rgba(245,158,11,0.5)",
                 }}
-                className="text-[8px]"
+                className="text-[9px]"
               >
                 {batch.status === "auto" ? "auto" : "HITL"}
               </motion.span>
@@ -592,13 +592,13 @@ export function DataLabelingVisual() {
 
       {/* Bottom */}
       <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-white/[0.04] bg-black/60 px-3 py-1.5">
-        <span className="text-[9px] text-zinc-600">
+        <span className="text-[10px] text-zinc-600">
           active_learning: sampling
         </span>
         <motion.span
           animate={{ scale: isHovered ? [1, 1.08, 1] : 1 }}
           transition={{ duration: 0.5 }}
-          className="text-[9px] text-emerald-400/50"
+          className="text-[10px] text-emerald-400/50"
         >
           cleaned: {isHovered ? "14.2k" : "12.4k"}
         </motion.span>

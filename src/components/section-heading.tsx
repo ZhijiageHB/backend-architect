@@ -23,14 +23,14 @@ export default function SectionHeading({
       transition={{ type: "spring", stiffness: 80, damping: 20 }}
       className={`mb-16 ${align === "center" ? "text-center" : ""}`}
     >
-      <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-violet-400/80">
+      <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.25em] text-violet-400/80">
         {eyebrow}
       </p>
       <h2 className="text-3xl font-bold tracking-[-0.02em] text-zinc-100 sm:text-4xl lg:text-[2.75rem]">
         {title}
       </h2>
       {description && (
-        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-zinc-500">
+        <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-zinc-500">
           {description}
         </p>
       )}

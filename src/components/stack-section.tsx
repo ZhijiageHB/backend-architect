@@ -38,14 +38,14 @@ function TechBadge({ item }: { item: TechItem }) {
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative shrink-0 cursor-default rounded-lg border border-white/[0.06] bg-white/[0.02] px-5 py-2.5 text-[12px] text-zinc-500 transition-[border-color,background-color,color] duration-300 hover:border-white/[0.12] hover:bg-white/[0.04] hover:text-zinc-200"
+      className="relative shrink-0 cursor-default rounded-lg border border-white/[0.06] bg-white/[0.02] px-5 py-2.5 text-[13px] text-zinc-500 transition-[border-color,background-color,color] duration-300 hover:border-white/[0.12] hover:bg-white/[0.04] hover:text-zinc-200"
     >
       {item.name}
       {hovered && (
         <motion.div
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/[0.06] bg-[#0a0a0a] px-3 py-1.5 text-[10px] text-zinc-500 shadow-lg"
+          className="absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/[0.06] bg-[#0a0a0a] px-3 py-1.5 text-[11px] text-zinc-500 shadow-lg"
         >
           {item.desc}
         </motion.div>
@@ -68,7 +68,7 @@ export default function StackSection() {
         />
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-3 px-6">
         {/* Row 1: scroll left */}
         <div className="overflow-hidden">
           <div

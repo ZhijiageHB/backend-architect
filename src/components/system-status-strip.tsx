@@ -28,10 +28,10 @@ export default function SystemStatusStrip() {
                 className={`relative inline-flex h-1.5 w-1.5 rounded-full ${item.color} opacity-70`}
               />
             </span>
-            <span className="font-mono text-[10px] text-zinc-600">
+            <span className="font-mono text-[11px] text-zinc-600">
               {item.label}
             </span>
-            <span className="font-mono text-[10px] text-zinc-400">
+            <span className="font-mono text-[11px] text-zinc-400">
               {item.value}
             </span>
           </div>

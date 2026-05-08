@@ -55,7 +55,7 @@ export default function TerminalPanel() {
         <div className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
         <div className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
         <div className="h-2.5 w-2.5 rounded-full bg-green-500/60" />
-        <span className="ml-2 font-mono text-[11px] text-zinc-600">
+        <span className="ml-2 font-mono text-[12px] text-zinc-600">
           chen@portfolio ~ %
         </span>
       </div>
@@ -63,7 +63,7 @@ export default function TerminalPanel() {
       {/* Terminal body */}
       <motion.div
         variants={STAGGER}
-        className="space-y-1 p-5 font-mono text-[12px] leading-relaxed"
+        className="space-y-1.5 p-5 font-mono text-[13px] leading-relaxed"
       >
         {TERMINAL_LINES.map((line, i) => (
           <motion.div key={i} variants={LINE_FADE}>
@@ -88,7 +88,7 @@ export default function TerminalPanel() {
             {line.type === "cursor" && (
               <div className="flex items-center gap-1">
                 <span className="text-emerald-400/70">$</span>
-                <span className="cursor-blink inline-block h-[14px] w-[7px] bg-emerald-400/60" />
+                <span className="cursor-blink inline-block h-[15px] w-[8px] bg-emerald-400/60" />
               </div>
             )}
           </motion.div>

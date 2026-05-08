@@ -42,7 +42,7 @@ export default function ContactSection() {
           <MagneticButton
             as="a"
             href="mailto:chen@example.com"
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 font-mono text-[13px] font-medium text-black transition-colors hover:bg-zinc-200"
+            className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 font-mono text-[14px] font-medium text-black transition-colors hover:bg-zinc-200"
             strength={0.18}
           >
             <Mail size={15} />
@@ -54,7 +54,7 @@ export default function ContactSection() {
             href="https://github.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] px-8 py-4 font-mono text-[13px] font-medium text-zinc-400 transition-colors hover:border-white/[0.12] hover:bg-white/[0.04] hover:text-zinc-200"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] px-8 py-4 font-mono text-[14px] font-medium text-zinc-400 transition-colors hover:border-white/[0.12] hover:bg-white/[0.04] hover:text-zinc-200"
             strength={0.18}
           >
             <GithubIcon size={15} />

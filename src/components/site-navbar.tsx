@@ -47,7 +47,7 @@ export default function SiteNavbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-lg px-4 py-2 text-[13px] text-zinc-500 transition-colors hover:bg-white/[0.04] hover:text-zinc-200"
+                className="rounded-lg px-4 py-2 text-[14px] text-zinc-500 transition-colors hover:bg-white/[0.04] hover:text-zinc-200"
               >
                 {item.label}
               </a>
@@ -57,7 +57,7 @@ export default function SiteNavbar() {
           <MagneticButton
             as="a"
             href="#contact"
-            className="rounded-lg bg-white/[0.06] px-5 py-2 text-[13px] font-medium text-zinc-400 transition-colors hover:bg-white/[0.1] hover:text-zinc-200"
+            className="rounded-lg bg-white/[0.06] px-5 py-2 text-[14px] font-medium text-zinc-400 transition-colors hover:bg-white/[0.1] hover:text-zinc-200"
             strength={0.15}
           >
             联系我

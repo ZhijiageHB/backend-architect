@@ -56,10 +56,10 @@ export default function PhilosophySection() {
                 size={20}
                 className="mb-5 text-zinc-600 transition-colors duration-500 group-hover:text-violet-400/70"
               />
-              <h3 className="mb-2.5 text-[13px] font-semibold tracking-[-0.01em] text-zinc-200">
+              <h3 className="mb-2.5 text-[15px] font-semibold tracking-[-0.01em] text-zinc-200">
                 {item.title}
               </h3>
-              <p className="text-[12px] leading-[1.7] text-zinc-600">
+              <p className="text-[13px] leading-[1.7] text-zinc-600">
                 {item.desc}
               </p>
             </motion.div>
@@ -84,7 +84,7 @@ export default function PhilosophySection() {
               <p className="text-2xl font-bold text-accent sm:text-3xl">
                 {stat.number}
               </p>
-              <p className="mt-2 text-[12px] text-zinc-600">{stat.label}</p>
+              <p className="mt-2 text-[13px] text-zinc-600">{stat.label}</p>
             </div>
           ))}
         </motion.div>
